@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>chanheng · contact</title>
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #0b0f19;
+        background-image:
+          radial-gradient(
+            circle at 15% 25%,
+            rgba(79, 142, 247, 0.04) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 85% 75%,
+            rgba(125, 211, 252, 0.04) 0%,
+            transparent 50%
+          );
+        color: #d1d5db;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        line-height: 1.6;
+        padding: 2rem 1.5rem;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1100px;
+        width: 100%;
+      }
+
+      /* glassmorphism + thin borders */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        box-shadow:
+          0 20px 40px -20px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.35s ease,
+          border-color 0.2s;
+      }
+
+      .glass-card:hover {
+        border-color: rgba(79, 142, 247, 0.2);
+        box-shadow:
+          0 30px 60px -24px rgba(79, 142, 247, 0.1),
+          0 0 0 1px rgba(79, 142, 247, 0.06) inset;
+        transform: translateY(-3px);
+      }
+
+      /* typography */
+      h1,
+      h2,
+      h3 {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: white;
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        line-height: 1.1;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+        margin-bottom: 0.6rem;
+      }
+
+      .subhead {
+        font-size: 1.1rem;
+        color: #9ca3af;
+        max-width: 480px;
+      }
+
+      .accent-text {
+        color: #4f8ef7;
+      }
+
+      .accent-secondary {
+        color: #7dd3fc;
+      }
+
+      /* navigation */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0 2.4rem 0;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        letter-spacing: -0.03em;
+        background: linear-gradient(135deg, #4f8ef7 0%, #7dd3fc 80%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.2rem;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #d1d5db;
+      }
+
+      .nav-links a {
+        color: #d1d5db;
+        text-decoration: none;
+        transition:
+          color 0.2s,
+          border-bottom 0.2s;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 0.2rem;
+      }
+
+      .nav-links a:hover {
+        color: white;
+        border-bottom-color: #4f8ef7;
+      }
+
+      .nav-links a.active {
+        color: white;
+        border-bottom-color: #4f8ef7;
+      }
+
+      /* hero contact */
+      .contact-header {
+        padding: 0.8rem 0 2.8rem 0;
+      }
+
+      .contact-header .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(79, 142, 247, 0.1);
+        border: 1px solid rgba(79, 142, 247, 0.18);
+        border-radius: 100px;
+        padding: 0.3rem 1.4rem 0.3rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #7dd3fc;
+        backdrop-filter: blur(4px);
+        margin-bottom: 1.2rem;
+      }
+
+      .badge i {
+        font-size: 0.55rem;
+        color: #4f8ef7;
+      }
+
+      /* contact grid */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 2.2rem;
+        margin: 2rem 0 3rem 0;
+      }
+
+      @media (max-width: 760px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 1.8rem;
+        }
+      }
+
+      /* left info cards */
+      .info-card {
+        padding: 2rem 2rem 1.8rem 2rem;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        margin-bottom: 1.4rem;
+        transition: all 0.2s;
+      }
+
+      .info-card:last-child {
+        margin-bottom: 0;
+      }
+
+      .info-card:hover {
+        border-color: rgba(79, 142, 247, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .info-card .icon-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(79, 142, 247, 0.1);
+        border-radius: 18px;
+        padding: 0.6rem;
+        margin-bottom: 0.8rem;
+        border: 1px solid rgba(79, 142, 247, 0.08);
+      }
+
+      .info-card .icon-wrap i {
+        font-size: 1.4rem;
+        color: #4f8ef7;
+      }
+
+      .info-card h4 {
+        color: white;
+        font-weight: 500;
+        font-size: 1.1rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .info-card p {
+        color: #9ca3af;
+        font-size: 0.95rem;
+      }
+
+      .info-card a {
+        color: #d1d5db;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+
+      .info-card a:hover {
+        color: white;
+        border-bottom-color: #4f8ef7;
+      }
+
+      /* form card */
+      .form-card {
+        padding: 2.4rem 2.2rem 2.6rem 2.2rem;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+      }
+
+      .form-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .form-card .form-sub {
+        color: #9ca3af;
+        font-size: 0.95rem;
+        margin-bottom: 1.8rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.4rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #9ca3af;
+        margin-bottom: 0.3rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        color: white;
+        font-family: "Inter", sans-serif;
+        font-size: 0.95rem;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.2s;
+        outline: none;
+        backdrop-filter: blur(4px);
+      }
+
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: #6b7280;
+        font-weight: 400;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: #4f8ef7;
+        box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.15);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .btn-submit {
+        background: linear-gradient(135deg, #4f8ef7 0%, #3b7ae0 100%);
+        border: none;
+        padding: 0.9rem 2.6rem;
+        border-radius: 60px;
+        font-weight: 600;
+        color: white;
+        font-size: 1rem;
+        box-shadow: 0 12px 28px -12px rgba(79, 142, 247, 0.3);
+        transition: all 0.25s;
+        cursor: default;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        letter-spacing: -0.01em;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+      }
+
+      .btn-submit i {
+        font-size: 0.9rem;
+      }
+
+      .btn-submit:hover {
+        transform: scale(1.02);
+        box-shadow: 0 20px 36px -12px rgba(79, 142, 247, 0.5);
+        background: linear-gradient(135deg, #5f9aff 0%, #4f8ef7 100%);
+      }
+
+      /* social proof */
+      .social-proof {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+        padding-top: 1.8rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .social-proof span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #9ca3af;
+        font-size: 0.9rem;
+      }
+
+      .social-proof i {
+        color: #4f8ef7;
+        font-size: 1rem;
+      }
+
+      /* footer */
+      .footer {
+        margin-top: 2.5rem;
+        padding: 2rem 0 0.5rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        color: #6b7280;
+        font-size: 0.9rem;
+      }
+
+      .social-links a {
+        color: #9ca3af;
+        margin-left: 1.4rem;
+        font-size: 1.1rem;
+        transition:
+          color 0.2s,
+          transform 0.2s;
+      }
+
+      .social-links a:hover {
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* responsiveness */
+      @media (max-width: 640px) {
+        body {
+          padding: 1.2rem 1rem;
+        }
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.6rem;
+        }
+        .nav-links {
+          gap: 1.4rem;
+          font-size: 0.9rem;
+          flex-wrap: wrap;
+        }
+        .contact-header {
+          padding-top: 0.2rem;
+        }
+        .form-card {
+          padding: 1.8rem 1.5rem;
+        }
+        .info-card {
+          padding: 1.6rem;
+        }
+        .footer {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.8rem;
+        }
+        .social-links a {
+          margin-left: 0;
+          margin-right: 1.2rem;
+        }
+        .social-proof {
+          gap: 1.2rem;
+        }
+      }
+
+      /* fade-up animation */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: fadeUp 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+      }
+
+      .fade-up-d1 {
+        animation-delay: 0.05s;
+      }
+      .fade-up-d2 {
+        animation-delay: 0.12s;
+      }
+      .fade-up-d3 {
+        animation-delay: 0.2s;
+      }
+      .fade-up-d4 {
+        animation-delay: 0.28s;
+      }
+
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      ::selection {
+        background: #4f8ef7;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Navigation -->
+      <nav class="navbar fade-up">
+        <div class="logo">
+          <i
+            class="fas fa-cube"
+            style="margin-right: 8px; -webkit-text-fill-color: #4f8ef7"
+          ></i>
+          chanheng
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Work</a>
+          <a href="#">Skills</a>
+          <a href="#">About</a>
+          <a href="#" class="active">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Contact header -->
+      <div class="contact-header fade-up fade-up-d1">
+        <div class="badge"><i class="fas fa-circle"></i> get in touch</div>
+        <h1>
+          Let's <span class="accent-text">connect</span> & build <br /><span
+            class="accent-secondary"
+            >something</span
+          >
+          remarkable
+        </h1>
+        <p class="subhead" style="margin-top: 0.6rem">
+          Have a project in mind? Or just want to say hello — I'm always open to
+          great conversations.
+        </p>
+      </div>
+
+      <!-- Contact grid: info + form -->
+      <div class="contact-grid fade-up fade-up-d2">
+        <!-- left column: info cards -->
+        <div>
+          <div class="info-card glass-card">
+            <div class="icon-wrap"><i class="fas fa-envelope"></i></div>
+            <h4>Email</h4>
+            <p><a href="#">chanheng059@gmail.com</a></p>
+            <p style="font-size: 0.8rem; color: #6b7280; margin-top: 0.2rem">
+              Response within 24h
+            </p>
+          </div>
+
+          <div class="info-card glass-card">
+            <div class="icon-wrap"><i class="fas fa-map-pin"></i></div>
+            <h4>Location</h4>
+            <p>72p Street, Sen Sok, Phnom Penh</p>
+            <p style="font-size: 0.8rem; color: #6b7280; margin-top: 0.2rem">
+              GMT+1 · open to travel
+            </p>
+          </div>
+
+          <div class="info-card glass-card">
+            <div class="icon-wrap"><i class="fas fa-phone-alt"></i></div>
+            <h4>Phone</h4>
+            <p><a href="#">+855 61 308 202 (cellcard)</a></p>
+            <p style="font-size: 0.8rem; color: #6b7280; margin-top: 0.2rem">
+              Phone & telegram
+            </p>
+          </div>
+
+          <!-- social proof -->
+          <div class="social-proof">
+            <span><i class="fas fa-check-circle"></i> 50+ happy clients</span>
+            <span
+              ><i class="fas fa-star" style="color: #7dd3fc"></i> 4.9 avg.
+              rating</span
+            >
+            <span><i class="fas fa-clock"></i> 24h reply</span>
+          </div>
+        </div>
+
+        <!-- right column: form -->
+        <div class="form-card glass-card">
+          <h3>Send a message</h3>
+          <p class="form-sub">I'll get back to you within one business day.</p>
+
+          <form>
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input type="text" id="name" placeholder="username" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+            </div>
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-paper-plane"></i> Send message
+            </button>
+            <p
+              style="
+                font-size: 0.75rem;
+                color: #6b7280;
+                margin-top: 0.8rem;
+                text-align: center;
+              "
+            >
+              <i class="fas fa-lock" style="margin-right: 4px"></i> Your data is
+              secure — no spam ever.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer fade-up fade-up-d4">
+        <div>
+          © 2026 chanheng — crafted with
+          <i
+            class="fas fa-heart"
+            style="color: #4f8ef7; font-size: 0.75rem"
+          ></i>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/chanheng886"
+            ><i class="fab fa-github"></i
+          ></a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

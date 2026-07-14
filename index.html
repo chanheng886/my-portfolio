@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova · full stack & UI/UX</title>
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #0b0f19;
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(79, 142, 247, 0.03) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(125, 211, 252, 0.03) 0%,
+            transparent 50%
+          );
+        color: #d1d5db;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        line-height: 1.6;
+        padding: 2rem 1.5rem;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      /* glassmorphism + thin borders */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        box-shadow:
+          0 20px 40px -20px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.35s ease,
+          border-color 0.2s;
+      }
+
+      .glass-card:hover {
+        border-color: rgba(79, 142, 247, 0.25);
+        box-shadow:
+          0 30px 60px -24px rgba(79, 142, 247, 0.15),
+          0 0 0 1px rgba(79, 142, 247, 0.1) inset;
+        transform: translateY(-4px);
+      }
+
+      /* premium typography */
+      h1,
+      h2,
+      h3 {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: white;
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 8vw, 4.2rem);
+        line-height: 1.1;
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        margin-bottom: 1.2rem;
+        letter-spacing: -0.01em;
+      }
+
+      .subhead {
+        font-size: 1.2rem;
+        color: #9ca3af;
+        font-weight: 400;
+        max-width: 540px;
+      }
+
+      .accent-text {
+        color: #4f8ef7;
+      }
+
+      .accent-secondary {
+        color: #7dd3fc;
+      }
+
+      /* header / nav */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0 2rem 0;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        letter-spacing: -0.03em;
+        background: linear-gradient(135deg, #4f8ef7 0%, #7dd3fc 80%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.2rem;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #d1d5db;
+      }
+
+      .nav-links a {
+        color: #d1d5db;
+        text-decoration: none;
+        transition:
+          color 0.2s,
+          border-bottom 0.2s;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 0.2rem;
+      }
+
+      .nav-links a:hover {
+        color: white;
+        border-bottom-color: #4f8ef7;
+      }
+
+      /* hero section */
+      .hero {
+        padding: 2rem 0 3.5rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.8rem;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(79, 142, 247, 0.12);
+        border: 1px solid rgba(79, 142, 247, 0.2);
+        border-radius: 100px;
+        padding: 0.3rem 1.2rem 0.3rem 0.8rem;
+        width: fit-content;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #7dd3fc;
+        backdrop-filter: blur(4px);
+      }
+
+      .hero-badge i {
+        font-size: 0.7rem;
+        color: #4f8ef7;
+      }
+
+      .hero-description {
+        font-size: 1.2rem;
+        color: #9ca3af;
+        max-width: 600px;
+        margin-top: 0.4rem;
+      }
+
+      .cta-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 0.6rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #4f8ef7 0%, #3b7ae0 100%);
+        border: none;
+        padding: 0.85rem 2.4rem;
+        border-radius: 60px;
+        font-weight: 600;
+        color: white;
+        font-size: 1rem;
+        box-shadow: 0 12px 28px -12px rgba(79, 142, 247, 0.3);
+        transition: all 0.25s;
+        cursor: default;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        letter-spacing: -0.01em;
+      }
+
+      .btn-primary i {
+        font-size: 0.9rem;
+      }
+
+      .btn-primary:hover {
+        transform: scale(1.02);
+        box-shadow: 0 20px 36px -12px rgba(79, 142, 247, 0.5);
+        background: linear-gradient(135deg, #5f9aff 0%, #4f8ef7 100%);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 0.85rem 2.4rem;
+        border-radius: 60px;
+        font-weight: 500;
+        color: #d1d5db;
+        transition: all 0.25s;
+        cursor: default;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-outline:hover {
+        border-color: #4f8ef7;
+        color: white;
+        background: rgba(79, 142, 247, 0.06);
+      }
+
+      /* section spacing */
+      section {
+        margin: 4.5rem 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 2.2rem;
+      }
+
+      .section-title span {
+        background: rgba(79, 142, 247, 0.15);
+        padding: 0.2rem 0.8rem;
+        border-radius: 40px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #7dd3fc;
+        border: 1px solid rgba(79, 142, 247, 0.15);
+      }
+
+      /* cards grid */
+      .grid-2col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.8rem;
+      }
+
+      .project-card,
+      .skill-card {
+        padding: 2rem 1.8rem;
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        box-shadow: 0 8px 20px -16px rgba(0, 0, 0, 0.5);
+      }
+
+      .project-card:hover,
+      .skill-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(79, 142, 247, 0.25);
+        box-shadow:
+          0 30px 50px -24px rgba(79, 142, 247, 0.12),
+          0 0 0 1px rgba(79, 142, 247, 0.08) inset;
+      }
+
+      .project-card i {
+        font-size: 2rem;
+        color: #4f8ef7;
+        margin-bottom: 1rem;
+        display: inline-block;
+        background: rgba(79, 142, 247, 0.08);
+        padding: 0.5rem;
+        border-radius: 16px;
+      }
+
+      .project-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-card p {
+        color: #9ca3af;
+        font-size: 0.95rem;
+      }
+
+      .tag-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.2rem;
+      }
+
+      .tag {
+        background: rgba(255, 255, 255, 0.04);
+        padding: 0.2rem 0.9rem;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: #9ca3af;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        letter-spacing: 0.01em;
+      }
+
+      .skill-card {
+        text-align: center;
+        padding: 2rem 1.2rem;
+      }
+
+      .skill-card i {
+        font-size: 2.4rem;
+        color: #7dd3fc;
+        margin-bottom: 0.8rem;
+        opacity: 0.8;
+      }
+
+      .skill-card h4 {
+        color: white;
+        font-weight: 500;
+        font-size: 1.1rem;
+      }
+
+      .skill-card p {
+        color: #9ca3af;
+        font-size: 0.8rem;
+        margin-top: 0.2rem;
+      }
+
+      /* about / extra card */
+      .about-glass {
+        padding: 2.5rem 2.5rem;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+      }
+
+      .about-glass p {
+        max-width: 700px;
+        color: #d1d5db;
+        font-size: 1.05rem;
+      }
+
+      .about-highlight {
+        color: white;
+        font-weight: 500;
+      }
+
+      .inline-icon {
+        color: #4f8ef7;
+        margin-right: 6px;
+      }
+
+      /* footer */
+      .footer {
+        margin-top: 3rem;
+        padding: 2rem 0 0.5rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        color: #6b7280;
+        font-size: 0.9rem;
+      }
+
+      .social-links a {
+        color: #9ca3af;
+        margin-left: 1.4rem;
+        font-size: 1.1rem;
+        transition:
+          color 0.2s,
+          transform 0.2s;
+      }
+
+      .social-links a:hover {
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* responsiveness */
+      @media (max-width: 640px) {
+        body {
+          padding: 1.2rem 1rem;
+        }
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.6rem;
+        }
+        .nav-links {
+          gap: 1.4rem;
+          font-size: 0.9rem;
+          flex-wrap: wrap;
+        }
+        .hero {
+          padding-top: 1rem;
+        }
+        .btn-primary,
+        .btn-outline {
+          width: 100%;
+          justify-content: center;
+        }
+        .about-glass {
+          padding: 1.8rem;
+        }
+        .footer {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.8rem;
+        }
+        .social-links a {
+          margin-left: 0;
+          margin-right: 1.2rem;
+        }
+      }
+
+      /* subtle scroll animation (fade-up) */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: fadeUp 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+      }
+
+      .fade-up-d1 {
+        animation-delay: 0.05s;
+      }
+      .fade-up-d2 {
+        animation-delay: 0.12s;
+      }
+      .fade-up-d3 {
+        animation-delay: 0.2s;
+      }
+      .fade-up-d4 {
+        animation-delay: 0.28s;
+      }
+
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* micro-interactions */
+      .glow-hover:hover {
+        filter: drop-shadow(0 0 12px rgba(79, 142, 247, 0.2));
+      }
+
+      ::selection {
+        background: #4f8ef7;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Navigation -->
+      <nav class="navbar fade-up">
+        <div class="logo">
+          <i
+            class="fas fa-cube"
+            style="margin-right: 8px; -webkit-text-fill-color: #4f8ef7"
+          ></i>
+          Chanheng
+        </div>
+        <div class="nav-links">
+          <a href="#">Work</a>
+          <a href="#">Skills</a>
+          <a href="#">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <header class="hero fade-up fade-up-d1">
+        <div class="hero-badge">
+          <i
+            class="fas fa-circle"
+            style="font-size: 0.45rem; color: #7dd3fc"
+          ></i>
+          available for collaboration
+        </div>
+        <h1>
+          Full Stack & <br /><span class="accent-text">UI/UX</span>
+          <span class="accent-secondary">Craft</span>
+        </h1>
+        <p class="hero-description">
+          Building digital experiences that feel like architecture — elegant,
+          minimal, and human.
+        </p>
+        <div class="cta-group">
+          <span class="btn-primary"
+            ><i class="fas fa-arrow-right"></i> View projects</span
+          >
+          <span class="btn-outline"
+            ><i class="fas fa-pen-fancy"></i> Design approach</span
+          >
+        </div>
+      </header>
+
+      <!-- Skills / services -->
+      <section class="fade-up fade-up-d2">
+        <div class="section-title">
+          <h2>Skills</h2>
+          <span>core</span>
+        </div>
+        <div class="grid-2col">
+          <div class="skill-card glass-card">
+            <i class="fas fa-code"></i>
+            <h4>Web Developer</h4>
+            <p>React, Django, Spring</p>
+          </div>
+          <div class="skill-card glass-card">
+            <i class="fas fa-paint-brush"></i>
+            <h4>UI/UX Design</h4>
+            <p>Figma, prototypes, design systems, accessibility</p>
+          </div>
+          <div class="skill-card glass-card">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h4>IT-supports</h4>
+            <p>
+              Setup window, install software, check up hardware, solve computer
+              problems
+            </p>
+          </div>
+          <div class="skill-card glass-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h4>Mobile App</h4>
+            <p>Flutter & java spring boots</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="fade-up fade-up-d3">
+        <div class="section-title">
+          <h2>Areas of focus</h2>
+          <span>latest</span>
+        </div>
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1rem 0 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+          "
+        >
+          <div>
+            <strong style="color: white">React</strong>
+            <span style="color: #4f8ef7">●●●●●</span>
+            <span style="color: #6b7280">○○</span>
+          </div>
+          <div>
+            <strong style="color: white">Django</strong>
+            <span style="color: #4f8ef7">●●●●○</span>
+            <span style="color: #6b7280">○○</span>
+          </div>
+          <div>
+            <strong style="color: white">Flutter</strong>
+            <span style="color: #7dd3fc">●●●○○</span>
+            <span style="color: #6b7280">○○</span>
+          </div>
+          <div>
+            <strong style="color: white">IT Support</strong>
+            <span style="color: #7dd3fc">●●●●○</span>
+            <span style="color: #6b7280">○○</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / philosophy -->
+      <section class="fade-up fade-up-d4">
+        <div class="about-glass glass-card">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <i
+              class="fas fa-quote-left"
+              style="color: #4f8ef7; font-size: 1.8rem; opacity: 0.6"
+            ></i>
+            <h2 style="margin-bottom: 0">
+              Design & code, <span class="accent-secondary">unified</span>
+            </h2>
+          </div>
+          <p>
+            <span class="about-highlight">I'm Chanheng —</span> a Computer
+            Science student and aspiring full stack developer & UI/UX designer.
+            I build modern web applications with
+            <span class="accent-text">React.js, Vite, TailwindCSS</span>, and
+            <span class="accent-text">Django REST Framework</span>, while
+            expanding my skills in Spring Boot and Flutter. I enjoy creating
+            digital products that combine
+            <span class="accent-secondary">beautiful design</span> with reliable
+            functionality. With experience in web development, mobile
+            development, and IT support, I focus on solving problems and
+            building practical solutions.
+          </p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div>
+          © 2026 Chanheng — crafted with
+          <i
+            class="fas fa-heart"
+            style="color: #4f8ef7; font-size: 0.75rem"
+          ></i>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/chanheng886"
+            ><i class="fab fa-github"></i
+          ></a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
